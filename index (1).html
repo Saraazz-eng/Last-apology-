@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Letter for You</title>
+<style>
+  :root{
+    --ink:#34445b; --muted:#64748b; --paper:#f1eee5; --paper2:#e4dfd2;
+    --line:#b9b9ae; --bg:#101d34; --shadow:rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; color:var(--ink);
+    background:
+      radial-gradient(ellipse at 18% 12%,rgba(107,145,201,.16),transparent 34%),
+      radial-gradient(ellipse at 85% 82%,rgba(68,101,157,.16),transparent 32%),
+      linear-gradient(135deg,#172945,#091426);
+    position:relative;
+    overflow-x:hidden;
+    font-family:Georgia,"Times New Roman",serif;
+  }
+  button{font:inherit}
+  .stars{
+    position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+    background-image:
+      radial-gradient(1.5px 1.5px at 8% 18%,rgba(255,255,255,.9) 98%,transparent),
+      radial-gradient(1px 1px at 18% 72%,rgba(220,233,255,.8) 98%,transparent),
+      radial-gradient(2px 2px at 31% 33%,rgba(255,255,255,.75) 98%,transparent),
+      radial-gradient(1px 1px at 46% 12%,rgba(220,233,255,.8) 98%,transparent),
+      radial-gradient(1.5px 1.5px at 59% 78%,rgba(255,255,255,.8) 98%,transparent),
+      radial-gradient(1px 1px at 73% 27%,rgba(220,233,255,.85) 98%,transparent),
+      radial-gradient(2px 2px at 86% 61%,rgba(255,255,255,.75) 98%,transparent),
+      radial-gradient(1px 1px at 94% 14%,rgba(220,233,255,.8) 98%,transparent);
+    background-size:390px 300px;
+    animation:twinkle 5s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{from{opacity:.45}to{opacity:1}}
+  .screen{min-height:100vh;display:grid;place-items:center;padding:28px 16px;position:relative;z-index:1}
+  .intro{
+    width:min(720px,100%);text-align:center;padding:54px 24px 48px;
+    background:rgba(241,238,229,.88);border:1px solid rgba(214,220,232,.3);
+    box-shadow:0 20px 60px var(--shadow);position:relative;overflow:hidden;
+  }
+  .intro:before,.intro:after{content:"";position:absolute;width:150px;height:1px;background:var(--line);top:28px}
+  .intro:before{left:24px}.intro:after{right:24px}
+  .eyebrow{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+  h1{font-size:clamp(2.5rem,8vw,4.7rem);font-weight:400;font-style:italic;margin:24px 0 14px}
+  .intro p{font-size:1.08rem;line-height:1.8;color:#705b49}
+  .small-flower{font-size:1.5rem;color:#9a8063;margin:16px}
+  .primary,.nav{
+    border:1px solid #9aa9bd;background:#e9e5da;color:#34445b;
+    padding:13px 24px;cursor:pointer;letter-spacing:.04em;
+    box-shadow:0 4px 12px rgba(65,45,27,.12);transition:.2s;
+  }
+  .primary:hover,.nav:hover{background:#dce2eb;transform:translateY(-2px)}
+  .journal-screen{display:none;min-height:100vh;align-items:center;justify-content:center;padding:28px 16px;position:relative;z-index:1}
+  .journal-wrap{width:min(940px,100%);text-align:center}
+  .topline{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#536985;margin-bottom:20px}
+  .book{
+    position:relative;display:grid;grid-template-columns:1fr 1fr;
+    min-height:480px;background:#263b5b;padding:13px;border-radius:7px 13px 13px 7px;
+    box-shadow:0 25px 55px rgba(50,34,20,.3),inset 4px 0 5px rgba(255,255,255,.12);
+  }
+  .book:before{content:"";position:absolute;left:50%;top:12px;bottom:12px;width:18px;transform:translateX(-50%);
+    background:linear-gradient(90deg,rgba(76,52,32,.2),rgba(255,255,255,.42),rgba(76,52,32,.18));z-index:2;pointer-events:none}
+  .page{
+    position:relative;padding:clamp(24px,5vw,55px) clamp(20px,4vw,48px);
+    background:
+      radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.45),transparent 40%),
+      repeating-linear-gradient(0deg,rgba(120,92,61,.018) 0 1px,transparent 1px 4px),
+      var(--paper);
+    min-height:450px;text-align:left;display:flex;flex-direction:column;justify-content:center;
+  }
+  .page.left{border-radius:3px 0 0 3px;box-shadow:inset -12px 0 18px -18px #503923}
+  .page.right{border-radius:0 5px 5px 0;box-shadow:inset 12px 0 18px -18px #503923}
+  .page-number{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#a28a6d;font-size:.8rem}
+  .page h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:400;font-style:italic;margin:0 0 22px}
+  .page p{font-size:clamp(.94rem,2vw,1.08rem);line-height:1.9;margin:0 0 14px;color:#414c5d}
+  .rule{width:54px;height:1px;background:#b49b7b;margin:0 0 24px}
+  .pressed{align-self:flex-end;color:#a38a6c;font-size:1.4rem;margin-top:12px}
+  .quote{font-style:italic;color:#52647e!important}
+  .promise{padding-left:18px;position:relative}
+  .promise:before{content:"—";position:absolute;left:0;color:#9b8063}
+  .controls{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:22px}
+  .nav{padding:10px 19px;background:rgba(241,238,229,.9)}
+  .nav:disabled{opacity:.35;cursor:not-allowed;transform:none}
+  .counter{font-size:.85rem;color:#4e607a;min-width:74px}
+  .closing{margin-top:18px;color:#536985;font-style:italic;font-size:1rem}
+  .hidden{display:none!important}
+  @media(max-width:650px){
+    .book{grid-template-columns:1fr;padding:9px;min-height:0}
+    .book:before{display:none}
+    .page{min-height:390px;border-radius:3px!important;padding:38px 28px}
+    .page.left{display:none}
+    .page.right{box-shadow:none}
+    .page-number{bottom:13px}
+    .controls{gap:10px}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .page{animation:appear .35s ease}
+    @keyframes appear{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<section class="screen" id="welcome">
+  <div class="intro">
+    <div class="eyebrow">A small note, from me to you</div>
+    <div class="small-flower">✿</div>
+    <h1>Hey, you...</h1>
+    <p>I made a little space for the things I want to say.<br>Take your time reading it.</p>
+    <button class="primary" id="openBook">Open the journal&nbsp; →</button>
+  </div>
+</section>
+
+<section class="journal-screen" id="journal">
+  <div class="journal-wrap">
+    <div class="topline">A few things I wanted you to know</div>
+    <div class="book">
+      <article class="page left">
+        <div class="eyebrow">A little honesty</div>
+        <h2>Before you read...</h2>
+        <div class="rule"></div>
+        <p>This isn't meant to erase what happened or rush you past how you feel.</p>
+        <p>It's simply a place for me to take responsibility and say what I should have said more carefully.</p>
+        <div class="pressed">✿</div><div class="page-number">01</div>
+      </article>
+      <article class="page right" id="rightPage">
+        <div class="eyebrow" id="pageEyebrow">A little honesty</div>
+        <h2 id="pageTitle">I'm sorry...</h2>
+        <div class="rule"></div>
+        <div id="pageBody">
+          <p>I know I hurt you with what I said, and I'm genuinely sorry. I shouldn't have brought up your past in the middle of an argument.</p>
+          <p>I was angry, but that doesn't excuse my words. I should have expressed what I was feeling without using something painful against you.</p>
+          <p>You didn't deserve that from me. I regret saying it, and I understand if you need time.</p>
+        </div>
+        <div class="pressed">♡</div><div class="page-number" id="pageNumber">02</div>
+      </article>
+    </div>
+    <div class="controls">
+      <button class="nav" id="prev" disabled>← Previous</button>
+      <span class="counter" id="counter">Page 2 of 5</span>
+      <button class="nav" id="next">Next page →</button>
+    </div>
+    <div class="closing" id="closing">Read at your own pace. 🤎</div>
+  </div>
+</section>
+
+<script>
+const pages = [
+  {
+    eyebrow:"A little honesty", title:"I'm sorry...",
+    body:`<p>I know I hurt you with what I said, and I'm genuinely sorry. I shouldn't have brought up your past in the middle of an argument.</p>
+    <p>I was angry, but that doesn't excuse my words. I should have expressed what I was feeling without using something painful against you.</p>
+    <p>You didn't deserve that from me. I regret saying it, and I understand if you need time.</p>`
+  },
+  {
+    eyebrow:"What I really mean", title:"You matter to me",
+    body:`<p>You matter to me so much, and I never want you to feel otherwise because of something I say. I hate knowing that my words hurt you. Your feelings are not something I take lightly, and I should have treated them with more care.</p>
+    <p>Even when I'm angry, I have no right to say things just because I know they'll hurt. I should have chosen my words better. You deserved that from me, and I'm truly sorry.</p>
+    <p class="quote">I care about what we share, even when things feel difficult.</p>`
+  },
+  {
+    eyebrow:"What I want to do better", title:"My promises",
+    body:`<p class="promise">To pause before speaking when I'm upset.</p>
+    <p class="promise">To explain what hurts me without bringing up old wounds.</p>
+    <p class="promise">To listen instead of focusing on winning an argument.</p>
+    <p class="promise">To take responsibility and show change through my actions.</p>
+    <p class="promise">To make room for your feelings, as I hope you'll make room for mine.</p>`
+  },
+  {
+    eyebrow:"One last thing", title:"Whenever you're ready",
+    body:`<p>I know an apology can't undo the moment, and I'm not asking you to pretend it didn't hurt.</p>
+    <p>I just hope, when you're ready, we can talk calmly, understand each other, and do better from here.</p>
+    <p class="quote">I'm truly sorry. You mean a lot to me, and I want my actions to reflect the care I have for you.</p>`
+  }
+];
+let current = 0;
+const title = document.getElementById("pageTitle");
+const eyebrow = document.getElementById("pageEyebrow");
+const body = document.getElementById("pageBody");
+const number = document.getElementById("pageNumber");
+const counter = document.getElementById("counter");
+const prev = document.getElementById("prev");
+const next = document.getElementById("next");
+function render(){
+  const p = pages[current];
+  eyebrow.textContent = p.eyebrow;
+  title.textContent = p.title;
+  body.innerHTML = p.body;
+  number.textContent = String(current + 2).padStart(2,"0");
+  counter.textContent = `Page ${current + 2} of 5`;
+  prev.disabled = current === 0;
+  next.textContent = current === pages.length - 1 ? "Read again ↻" : "Next page →";
+  document.getElementById("closing").textContent =
+    current === pages.length - 1 ? "Take all the time you need. 🤎" : "Read at your own pace. 🤎";
+}
+document.getElementById("openBook").addEventListener("click",()=>{
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("journal").style.display="flex";
+  render();
+});
+prev.addEventListener("click",()=>{if(current>0){current--;render();}});
+next.addEventListener("click",()=>{if(current===pages.length-1){current=0;}else{current++;}render();});
+</script>
+</body>
+</html>
